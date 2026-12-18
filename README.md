@@ -39,8 +39,6 @@ curl -fsSL https://github.com/syscl/NoLive/releases/latest/download/install.sh |
 nolive grant
 ```
 
-`nolive grant` requests scoped access to just `com.apple.universalaccess.plist` (to opt apps out of Live Activities) and Control Center's preferences, **no Full Disk Access** required—and immediately applies both.
-
 <details>
 <summary>Install with Homebrew</summary>
 
@@ -101,7 +99,7 @@ Pass extra flags to `nolive install` or `nolive daemon`:
 
 ## How It Works (macOS 27.3 Internals)
 
-On macOS 27.3, apps granted **System & App Protection Override** (formerly *Accessibility*) trigger a two-part persistent indicator:
+On macOS 27.3, apps granted **System & App Protection Override** (formerly *Accessibility*) trigger a two-part persistent indicator. `nolive grant` requests scoped access to just `com.apple.universalaccess.plist` (to opt apps out of Live Activities) and Control Center's preferences with **no Full Disk Access** required—and immediately applies both:
 
 ### 1. Hiding the Live Activity (`libAccessibility.dylib` + `AXVisualSupportAgent`)
 
