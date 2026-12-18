@@ -7,7 +7,7 @@
 <p align="center">
   <strong>Hide macOS Protection Override Live Activities and their persistent menu bar icon natively.</strong>
   <br>
-  <sub>Rootless · No Full Disk Access · No Accessibility · No SIP changes · Fast · Lightweight · Secure </sub>
+  <sub>macOS 27.3/27.4+ · Rootless · No Full Disk Access · No Accessibility · No SIP changes · Fast · Lightweight · Secure</sub>
 </p>
 
 <table>
@@ -97,9 +97,9 @@ Pass extra flags to `nolive install` or `nolive daemon`:
 
 ---
 
-## How It Works (macOS 27.3 Internals)
+## How It Works (macOS 27.3 / 27.4 Internals)
 
-On macOS 27.3, apps granted **System & App Protection Override** (formerly *Accessibility*) trigger a two-part persistent indicator. `nolive grant` requests scoped access to just `com.apple.universalaccess.plist` (to opt apps out of Live Activities) and Control Center's preferences with **no Full Disk Access** required—and immediately applies both:
+On macOS 27.3+ (verified through 27.4 beta), apps granted **System & App Protection Override** (formerly *Accessibility*) trigger a two-part persistent indicator. `nolive grant` requests scoped access to just `com.apple.universalaccess.plist` (to opt apps out of Live Activities) and Control Center's preferences with **no Full Disk Access** required—and immediately applies both:
 
 ### 1. Hiding the Live Activity (`libAccessibility.dylib` + `AXVisualSupportAgent`)
 
@@ -112,7 +112,7 @@ Inspecting `/System/Library/LaunchAgents/com.apple.accessibility.AXVisualSupport
 Even after opting out of Live Activities, `AXVisualSupportAgent` leaves a permanent fallback menu bar icon and holds `com.apple.private.menubar.disable-user-hiding` so System Settings hides its toggle.
 
 - `MenuBarAgent` reads per-app menu bar visibility from `trackedApplications` inside `~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences/group.com.apple.controlcenter.plist` via `MenuBarClientCore.TrackedApplicationsPreferences`.
-- Querying the macOS 27.3 kernel (`sandbox_check_and_query_approval_category`) shows that path is governed by **`kTCCServiceSystemPolicyAppData`**—**not** Full Disk Access (`kTCCServiceSystemPolicyPrivateFolders`).
+- Querying the macOS 27.3+ kernel (`sandbox_check_and_query_approval_category`) shows that path is governed by **`kTCCServiceSystemPolicyAppData`**—**not** Full Disk Access (`kTCCServiceSystemPolicyPrivateFolders`).
 - Once granted via `nolive grant`, `NoLive` reads and updates `trackedApplications` **in-process via `CFPreferences`** (zero `/usr/bin/defaults` subprocesses), watches the preferences directory via `DISPATCH_SOURCE_TYPE_VNODE`, and performs a live `isAllowed: true → false` transition so `MenuBarAgent` unregisters `AXVisualSupportAgent`'s icon cleanly without restarting the menu bar or touching any other system item.
 
 ---
