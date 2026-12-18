@@ -39,8 +39,7 @@ curl -fsSL https://github.com/syscl/NoLive/releases/latest/download/install.sh |
 nolive grant
 ```
 
-1. The installer places `/Applications/NoLive.app`, links the `nolive` CLI, and starts a background LaunchAgent so your menu bar stays clean across reboots.
-2. `nolive grant` requests scoped access to `com.apple.universalaccess.plist` (to opt apps out of Live Activities) and Control Center's preferences (to hide the fallback icon)—**no Full Disk Access** required—and immediately applies both.
+`nolive grant` requests scoped access to just `com.apple.universalaccess.plist` (to opt apps out of Live Activities) and Control Center's preferences, **no Full Disk Access** required—and immediately applies both.
 
 <details>
 <summary>Install with Homebrew</summary>
